@@ -11,16 +11,16 @@ api_keys:
 # Model configuration
 models:
   # Model for scoping agent (user clarification and brief generation)
-  scoping: "anthropic:claude-sonnet-4-20250514"
-  
+  scoping: "openai:gpt-4.1-mini-2025-04-14"
+
   # Model for supervisor agent (research coordination)
-  supervisor: "anthropic:claude-sonnet-4-20250514"
-  
+  supervisor: "openai:gpt-4.1-mini-2025-04-14"
+
   # Model for synthesis agent (report generation)
-  synthesis: "openai:gpt-4.1"
-  
+  synthesis: "openai:gpt-4.1-mini-2025-04-14"
+
   # Model for research agents (web search and analysis)
-  researcher: "anthropic:claude-sonnet-4-20250514"
+  researcher: "openai:gpt-4.1-mini-2025-04-14"
   
   # Model parameters
   max_tokens: 32000

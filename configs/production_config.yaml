@@ -6,13 +6,13 @@ api_keys: {}  # Load from environment variables
 
 # Model configuration for production
 models:
-  # Use Claude Sonnet for most tasks (good balance of quality and cost)
-  scoping: "anthropic:claude-sonnet-4-20250514"
-  supervisor: "anthropic:claude-sonnet-4-20250514"
-  researcher: "anthropic:claude-sonnet-4-20250514"
-  
+  # Use OpenAI models for all tasks
+  scoping: "openai:gpt-4.1-mini-2025-04-14"
+  supervisor: "openai:gpt-4.1-mini-2025-04-14"
+  researcher: "openai:gpt-4.1-mini-2025-04-14"
+
   # Use GPT-4 for synthesis (best for report generation)
-  synthesis: "openai:gpt-4.1"
+  synthesis: "openai:gpt-4.1-mini-2025-04-14"
   
   # Conservative model parameters for production
   max_tokens: 16000

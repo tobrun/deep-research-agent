@@ -66,9 +66,13 @@ class DeepResearchWorkflow:
     def _initialize_agents(self):
         """Initialize all agents used in the workflow."""
         # Extract model configurations
-        scoping_model = self.model_config.get("scoping", "anthropic:claude-sonnet-4-20250514")
-        supervisor_model = self.model_config.get("supervisor", "anthropic:claude-sonnet-4-20250514")
-        synthesis_model = self.model_config.get("synthesis", "openai:gpt-4.1")
+        # Use master model as fallback for all agents
+        import os
+        master_model = os.getenv("MASTER_MODEL", "openai:gpt-4.1-mini-2025-04-14")
+
+        scoping_model = self.model_config.get("scoping", master_model)
+        supervisor_model = self.model_config.get("supervisor", master_model)
+        synthesis_model = self.model_config.get("synthesis", master_model)
         
         # Research configuration
         max_concurrent = self.research_config.get("max_concurrent_researchers", 3)

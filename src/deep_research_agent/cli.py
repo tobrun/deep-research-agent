@@ -181,16 +181,16 @@ def configure(config_file: Optional[str]):
     models = {}
     if click.confirm("Configure custom models?", default=False):
         models["scoping"] = click.prompt(
-            "Scoping Agent Model", 
-            default="anthropic:claude-sonnet-4-20250514"
+            "Scoping Agent Model",
+            default="openai:gpt-4.1-mini-2025-04-14"
         )
         models["supervisor"] = click.prompt(
-            "Supervisor Agent Model", 
-            default="anthropic:claude-sonnet-4-20250514"
+            "Supervisor Agent Model",
+            default="openai:gpt-4.1-mini-2025-04-14"
         )
         models["synthesis"] = click.prompt(
-            "Synthesis Agent Model", 
-            default="openai:gpt-4.1"
+            "Synthesis Agent Model",
+            default="openai:gpt-4.1-mini-2025-04-14"
         )
     
     # Collect research preferences

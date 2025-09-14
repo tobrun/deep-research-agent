@@ -36,7 +36,7 @@ class BaseAgent(ABC):
     def __init__(
         self,
         agent_type: AgentType,
-        model_name: str = "anthropic:claude-sonnet-4-20250514",
+        model_name: str = "openai:gpt-4.1-mini-2025-04-14",
         context_store: Optional[ContextStore] = None,
         max_iterations: int = 10,
         tools: Optional[List[BaseTool]] = None,

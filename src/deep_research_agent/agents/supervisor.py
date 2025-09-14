@@ -120,7 +120,7 @@ class SupervisorAgent(BaseAgent):
     
     def __init__(
         self,
-        model_name: str = "anthropic:claude-sonnet-4-20250514",
+        model_name: str = "openai:gpt-4.1-mini-2025-04-14",
         max_concurrent_researchers: int = 3,
         api_keys: Optional[Dict[str, str]] = None,
         **kwargs

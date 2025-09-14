@@ -37,7 +37,7 @@ class ScopingAgent(BaseAgent):
     
     def __init__(
         self,
-        model_name: str = "anthropic:claude-sonnet-4-20250514",
+        model_name: str = "openai:gpt-4.1-mini-2025-04-14",
         **kwargs
     ):
         super().__init__(

@@ -18,10 +18,10 @@ from loguru import logger
 @dataclass
 class ModelConfig:
     """Configuration for language models."""
-    scoping: str = "anthropic:claude-sonnet-4-20250514"
-    supervisor: str = "anthropic:claude-sonnet-4-20250514"
-    synthesis: str = "openai:gpt-4.1"
-    researcher: str = "anthropic:claude-sonnet-4-20250514"
+    scoping: str = "openai:gpt-4.1-mini-2025-04-14"
+    supervisor: str = "openai:gpt-4.1-mini-2025-04-14"
+    synthesis: str = "openai:gpt-4.1-mini-2025-04-14"
+    researcher: str = "openai:gpt-4.1-mini-2025-04-14"
     
     # Model parameters
     max_tokens: int = 32000
@@ -225,15 +225,14 @@ class ConfigManager:
         if tavily_key := os.getenv("TAVILY_API_KEY"):
             self.config.api_keys["tavily"] = tavily_key
         
-        # Model configuration
-        if scoping_model := os.getenv("SCOPING_MODEL"):
-            self.config.models.scoping = scoping_model
-        
-        if supervisor_model := os.getenv("SUPERVISOR_MODEL"):
-            self.config.models.supervisor = supervisor_model
-        
-        if synthesis_model := os.getenv("SYNTHESIS_MODEL"):
-            self.config.models.synthesis = synthesis_model
+        # Model configuration - use MASTER_MODEL as fallback for all agents
+        master_model = os.getenv("MASTER_MODEL", "openai:gpt-4.1-mini-2025-04-14")
+
+        # Apply master model to all agents first, then check for specific overrides
+        self.config.models.scoping = os.getenv("SCOPING_MODEL", master_model)
+        self.config.models.supervisor = os.getenv("SUPERVISOR_MODEL", master_model)
+        self.config.models.synthesis = os.getenv("SYNTHESIS_MODEL", master_model)
+        self.config.models.researcher = os.getenv("RESEARCHER_MODEL", master_model)
         
         # Research configuration
         if max_concurrent := os.getenv("MAX_CONCURRENT_RESEARCHERS"):
@@ -412,7 +411,7 @@ def validate_config(config: DeepResearchConfig) -> List[str]:
     if not config.api_keys:
         issues.append("No API keys configured")
     
-    required_keys = ["openai", "anthropic"]
+    required_keys = ["openai"]
     missing_keys = [key for key in required_keys if key not in config.api_keys]
     if missing_keys:
         issues.append(f"Missing API keys: {', '.join(missing_keys)}")

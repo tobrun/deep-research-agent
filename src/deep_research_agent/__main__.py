@@ -39,12 +39,14 @@ class DeepResearchAgent:
         if api_keys is None:
             api_keys = self._load_api_keys_from_env()
         
-        # Default model configuration
+        # Default model configuration with master model fallback
         if model_config is None:
+            master_model = os.getenv("MASTER_MODEL", "openai:gpt-4.1-mini-2025-04-14")
             model_config = {
-                "scoping": os.getenv("SCOPING_MODEL", "anthropic:claude-sonnet-4-20250514"),
-                "supervisor": os.getenv("SUPERVISOR_MODEL", "anthropic:claude-sonnet-4-20250514"),
-                "synthesis": os.getenv("SYNTHESIS_MODEL", "openai:gpt-4.1")
+                "scoping": os.getenv("SCOPING_MODEL", master_model),
+                "supervisor": os.getenv("SUPERVISOR_MODEL", master_model),
+                "synthesis": os.getenv("SYNTHESIS_MODEL", master_model),
+                "researcher": os.getenv("RESEARCHER_MODEL", master_model)
             }
         
         # Default research configuration

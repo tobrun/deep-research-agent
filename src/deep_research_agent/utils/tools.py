@@ -53,13 +53,14 @@ class TavilySearchTool(BaseTool):
         "Returns relevant web pages with titles, URLs, and content snippets."
     )
     args_schema: type[BaseModel] = TavilySearchInput
-    
-    def __init__(self, api_key: Optional[str] = None):
-        super().__init__()
+    client: Any = Field(default=None, exclude=True)
+
+    def __init__(self, api_key: Optional[str] = None, **kwargs):
         if not TAVILY_AVAILABLE:
             raise ImportError("Tavily not available. Install with: pip install tavily-python")
-        
-        self.client = TavilyClient(api_key=api_key)
+
+        client = TavilyClient(api_key=api_key)
+        super().__init__(client=client, **kwargs)
     
     def _run(self, query: str, max_results: int = 5, **kwargs) -> str:
         """Execute search synchronously."""
