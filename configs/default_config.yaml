@@ -1,0 +1,88 @@
+# Default configuration for Deep Research Agent
+# Copy this file and customize it for your needs
+
+# API Keys for external services
+# You can also set these as environment variables
+api_keys:
+  openai: "your_openai_api_key_here"
+  anthropic: "your_anthropic_api_key_here"
+  tavily: "your_tavily_api_key_here"
+
+# Model configuration
+models:
+  # Model for scoping agent (user clarification and brief generation)
+  scoping: "anthropic:claude-sonnet-4-20250514"
+  
+  # Model for supervisor agent (research coordination)
+  supervisor: "anthropic:claude-sonnet-4-20250514"
+  
+  # Model for synthesis agent (report generation)
+  synthesis: "openai:gpt-4.1"
+  
+  # Model for research agents (web search and analysis)
+  researcher: "anthropic:claude-sonnet-4-20250514"
+  
+  # Model parameters
+  max_tokens: 32000
+  temperature: 0.0
+
+# Research process configuration
+research:
+  # Maximum number of research agents running concurrently
+  max_concurrent_researchers: 3
+  
+  # Maximum research iterations per agent
+  max_research_iterations: 6
+  
+  # Timeout for research operations (minutes)
+  research_timeout_minutes: 10
+  
+  # Whether to enable parallel research execution
+  enable_parallel_research: true
+  
+  # Quality controls
+  min_sources_required: 2
+  min_confidence_threshold: 0.5
+  citation_required: true
+
+# Output configuration
+output:
+  # Default output format (markdown, json, text)
+  default_format: "markdown"
+  
+  # Whether to save intermediate research results
+  save_intermediate_results: true
+  
+  # Whether to include citations in reports
+  enable_citations: true
+  
+  # Whether to include metadata in output
+  include_metadata: true
+  
+  # Directory for saving research outputs
+  output_directory: "./research_outputs"
+  
+  # Whether to automatically save reports to files
+  auto_save_reports: false
+  
+  # Filename pattern for saved reports
+  # Available variables: {session_id}, {timestamp}, {query_hash}
+  report_filename_pattern: "research_report_{session_id}_{timestamp}"
+
+# Logging configuration
+logging:
+  # Log level (DEBUG, INFO, WARNING, ERROR, CRITICAL)
+  level: "INFO"
+  
+  # Whether to log to file
+  log_to_file: true
+  
+  # Path to log file
+  log_file_path: "./logs/deep_research.log"
+  
+  # Whether to enable detailed tracing (for debugging)
+  enable_tracing: false
+
+# Development settings
+debug: false
+development_mode: false

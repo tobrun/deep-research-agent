@@ -1,0 +1,79 @@
+# Production configuration for Deep Research Agent
+# Optimized for production deployment
+
+# API Keys - Use environment variables in production
+api_keys: {}  # Load from environment variables
+
+# Model configuration for production
+models:
+  # Use Claude Sonnet for most tasks (good balance of quality and cost)
+  scoping: "anthropic:claude-sonnet-4-20250514"
+  supervisor: "anthropic:claude-sonnet-4-20250514"
+  researcher: "anthropic:claude-sonnet-4-20250514"
+  
+  # Use GPT-4 for synthesis (best for report generation)
+  synthesis: "openai:gpt-4.1"
+  
+  # Conservative model parameters for production
+  max_tokens: 16000
+  temperature: 0.0
+
+# Research configuration optimized for production
+research:
+  # Moderate concurrency for balanced performance and cost
+  max_concurrent_researchers: 2
+  
+  # Conservative iteration limit to control costs
+  max_research_iterations: 4
+  
+  # Reasonable timeout for production workloads
+  research_timeout_minutes: 8
+  
+  # Enable parallel research for efficiency
+  enable_parallel_research: true
+  
+  # Quality controls for production
+  min_sources_required: 3
+  min_confidence_threshold: 0.6
+  citation_required: true
+
+# Output configuration for production
+output:
+  # Markdown default for readability
+  default_format: "markdown"
+  
+  # Save intermediate results for debugging
+  save_intermediate_results: true
+  
+  # Always include citations in production
+  enable_citations: true
+  
+  # Include metadata for traceability
+  include_metadata: true
+  
+  # Production output directory
+  output_directory: "/app/outputs"
+  
+  # Auto-save reports in production
+  auto_save_reports: true
+  
+  # Timestamped filenames for production
+  report_filename_pattern: "research_{timestamp}_{query_hash}"
+
+# Production logging configuration
+logging:
+  # INFO level for production (not too verbose)
+  level: "INFO"
+  
+  # Always log to file in production
+  log_to_file: true
+  
+  # Production log path
+  log_file_path: "/app/logs/deep_research.log"
+  
+  # Disable tracing in production (performance)
+  enable_tracing: false
+
+# Production settings
+debug: false
+development_mode: false
